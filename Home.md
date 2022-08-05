@@ -1,13 +1,14 @@
 Welcome to the Climate-Particle-Filtering-Archer2 wiki!
 
-Particle Filtering entails the following:
+Particle Filtering (PF) entails the following:
  - an ensemble of perturbed models is run for a short period, then filtered by comparing against a historical record. 
  - The runs most aligned are used with small perturbations as initial conditions for the next period, with runs inconsistent with the past data stopped
-
 The perturbations are applied to the “dump files” which are used by climate models to hold state and allow restarts.
 
-The PF outline is as follows. 
+The PF software was developed to run on ARCHER2 using the UKESM model
+UKESM is supported for the UK academic community by the National Centre for Atmospheric Science (NCAS). A Rose/Cylc workflow suite manages, builds and runs these models on ARCHER2, from NCAS’ server PUMATEST 
 
+The outline is as follows. 
 
 From PUMATEST start a particle filtering suite (an example in pf_suite/pf-t1 in this repository) that:
 - Starts the required number of model suites, to run a model for one time interval (e.g. 1 year). Each model suite has pre and post tasks inserted in the workflow. (An example base suite is pf_suites/pf_base1 in this repository)
