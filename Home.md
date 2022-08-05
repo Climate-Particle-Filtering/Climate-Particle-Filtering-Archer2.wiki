@@ -6,13 +6,18 @@ Particle Filtering entails the following:
 
 The perturbations are applied to the “dump files” which are used by climate models to hold state and allow restarts.
 
-The PF outline is as follows. From PUMATEST start a particle filtering suite that:
- Starts the required number of model suites, to run a model for one time interval (e.g. 1 year). Each model suite has pre and post tasks inserted in the workflow.
-o On first invocation a “reuse” task copies already built executables and drivers
-o A pre-model task sets the state of the run to RUNNING, by making a flag file associated with the model instance.
-o The post-model task generates a goodness of fit, comparing the current state to the historical record and resets the flag file to state DONE.
- Periodically
-o Asks ARCHER2 to check the status of model runs. When all runs are DONE
- the filtering is run to reset the dumps of the ensemble members
- Messages are written to GeosMeta
-o On PUMATEST , checks GeosMeta for messages that request a restart for models, updates the end-of-run time to add the required length of this run, and restarts each model
+The PF outline is as follows. 
+
+
+From PUMATEST start a particle filtering suite (an example in pf_suite/pf-t1 in this repository) that:
+- Starts the required number of model suites, to run a model for one time interval (e.g. 1 year). Each model suite has pre and post tasks inserted in the workflow. (An example base suite is pf_suites/pf_base1 in this repository)
+  - On first invocation a “reuse” task copies already built executables and drivers
+  - A pre-model task sets the state of the run to RUNNING, by making a flag file associated with the model instance.
+   -The post-model task generates a goodness of fit, comparing the current state to the historical record and resets the flag file to state DONE.
+- Periodically
+   - Asks ARCHER2 to check the status of model runs. When all runs are DONE the filtering is run to reset the dumps of the ensemble members 
+   - Messages are written to GeosMeta
+   - On PUMATEST , checks GeosMeta for messages that request a restart for models, updates the end-of-run time to add the required length of this run, and restarts each model
+
+The goodness of fit, and the algorithm for filtering dumps is specific to the researcher’s goals, so has to be developed to a straightforward interface provided by the PF software.  A real-world research example is being documented in the associated repository: https://github.com/Climate-Particle-Filtering/PF-Experiments
+
