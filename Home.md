@@ -36,5 +36,6 @@ From PUMATEST start a coordinating suite (an example in pf_suite/pf-t1 in this r
 The goodness of fit, and the algorithm for filtering dumps is specific to the researcher’s goals, so has to be developed to a straightforward interface provided by the PF software.  A real-world research example is being documented in the associated repository: https://github.com/Climate-Particle-Filtering/PF-Experiments
 
 The following figure illustrates the processing, and the use of the "interface directories", one labelled zd001, to hold the state of a model.
-![image](https://user-images.githubusercontent.com/12187463/214049051-dc118c90-15f1-47f1-a8b8-444d15fad8f5.png)
+![image](https://user-images.githubusercontent.com/12187463/214049729-fe34d0e6-c693-4114-bad8-9abb47c28f40.png)
+
 
