@@ -29,7 +29,8 @@ From PUMATEST start a coordinating suite (an example in pf_suite/pf-t1 in this r
         -  checks GeosMeta for messages that request a restart for a model
         -  updates the end-of-run time to add the required length of this run
         - restarts a model
-- Has the following user-defined configuration in rose-suite.conf:
+
+The coordinating suite has the following user-defined configuration, set in rose-suite.conf:
 | configuration parameter | purpose |
 | ----------------------- | ------- |
 | GM_PUMA_APP | location of code  on PUMA that is not in the suite/app/*/bin. Locating it here facilitates unit testing.|
