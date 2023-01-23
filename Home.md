@@ -5,6 +5,13 @@ Particle Filtering (PF) entails the following:
  - The runs most aligned are used with small perturbations as initial conditions for the next period, with runs inconsistent with the past data stopped
 The perturbations are applied to the “dump files” which are used by climate models to hold state and allow restarts.
 
+The following figure shows a schematic and an illustration of the PF: 
+
+![image](https://user-images.githubusercontent.com/12187463/214046093-3c12561e-07f5-48a7-bca4-41b8b8926354.png)
+(The right hand figure is from https://doi.org/10.5194/cp-2022-55, A Schurer et al.)
+
+
+
 The PF software was developed to run on ARCHER2 using the UKESM model
 UKESM is supported for the UK academic community by the National Centre for Atmospheric Science (NCAS). A Rose/Cylc workflow suite manages, builds and runs these models on ARCHER2, from NCAS’ server PUMATEST 
 
