@@ -16,8 +16,8 @@ The PF software was developed to run on ARCHER2 using the UKESM model
 UKESM is supported for the UK academic community by the National Centre for Atmospheric Science (NCAS). A Rose/Cylc workflow suite manages, builds and runs these models on ARCHER2, from NCAS’ server PUMATEST 
 
 The outline is as follows.  Software is run from Rose/cylc suites, of two sorts:
-# UKESM models - these are clones of a "base model", run for a short period, then restarted to continue runs after dumps have been modified in the filtering step.
-# A coordinating script that causes the cloning and restarts, and also the filtering. This polls periodically.
+1. UKESM models - these are clones of a "base model", run for a short period, then restarted to continue runs after dumps have been modified in the filtering step.
+2. A coordinating script that causes the cloning and restarts, and also the filtering. This polls periodically.
 
 From PUMATEST start a coordinating suite (an example in pf_suite/pf-t1 in this repository) that:
 - Starts the required number of model suites, to run a model for one time interval (e.g. 1 year). Each model suite has pre and post tasks inserted in the workflow. (An example base suite is pf_suites/pf_base1 in this repository)
