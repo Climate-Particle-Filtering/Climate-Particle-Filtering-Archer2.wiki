@@ -3,7 +3,7 @@ An example of a base suite is https://github.com/Climate-Particle-Filtering/Clim
 
 It is derived from an existing, tested suite - in this case, u-ck651.
 
-The amendments made to make a base suite for PF are so that:
+The amendments made to suite.rc for a base suite are:
 - on initialisation, the first cycle "R1" of the Rose/Cylc suite additionally runs:
     -  a “reuse” task copies already built executables and drivers
     - A pre-model task sets the state of the run to RUNNING, by making a flag file associated with the model instance.
