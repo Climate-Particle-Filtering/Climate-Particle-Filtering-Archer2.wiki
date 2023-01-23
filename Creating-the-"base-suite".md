@@ -13,6 +13,11 @@ The precise format and style os a UKESM suite varies, but in this example we ins
 The base suite's rose-suite.conf also includes:
 | addition | purpose | comment |
 | -------- | ------- | ------- |
-| PF_ENS_DIR='xxENSDIRxx' | On cloning the scripts modify the cloned suite to set the top directory of the ensemble |
-| PF_RUNDIR='xxRUNDIRxx' | Simnilarly this becomes the "interface directory" name such as zd001 |
+| PF_ENS_DIR='xxENSDIRxx' | On cloning the scripts modify the cloned suite to set the top directory of the ensemble | So include this exactly as written here |
+| PF_RUNDIR='xxRUNDIRxx' | Similarly this becomes the "interface directory" name such as zd001 |  So include this exactly as written here |
+| PF_REUSE_BUILD=true | So executables and drivers are reused | |
+| PF_REUSE_SHARE="/work/n02/n02/..../cylc-run/ptst1/share" | replace this filepath with that to the executables to be reused | This path and the base suite are based upon a previous run of an unmodified suite |
+  | BUILD_DRIVERS=false
+BUILD_OCEAN=false
+BUILD_UM=false | Because excutables are reused from the PF_REUSE_SHARE directory | |
 
