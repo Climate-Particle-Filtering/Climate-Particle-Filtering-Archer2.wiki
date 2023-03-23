@@ -11,9 +11,21 @@ The user is responsible for code making these choices and perturbations.
 
 The processing path that leads to the filtering is:
 
-- coordinating suite runs the task "sendreq" (see home page)
-    - when runs are all in state DONE the filtering and reset are invoked with pf_reset_dumps.py 
+- coordinating suite runs the task "sendreq"  on ARCHER2 (see home page)
+    - when runs are all in state DONE the filtering and reset are invoked  by calling pf_reset_dumps.py 
         - the users pf_filter.py module is then imported from a directory named in the coordinating suite
+              - the function filter in that module then does the filtering returning: a list of tuples of (run id, the dump used to continue the run , dictionary of data useful tot he resercher in reconstrucitng wht happened) e.g. 
+[(zd001, zd004,{data useful tot he resercher in reconstrucitng wht happened },
+(zd002, zd004,{data useful tot he resercher in reconstrucitng wht happened }]
+
+This allows he fulter to drop a run if it has diverged too much, as well as holdin gfor example the perturbation made to the dump.
+
+The filter functin does the actual perturbation of dumps, and the tuple list has two functions:
+- specify the runs to continue
+- allow a record of what happened in that filtering to be held.
+
+
+
 
 An example filtering function is in pf_a2/dummy_filter/pf_filter.py:
 Inputs:
