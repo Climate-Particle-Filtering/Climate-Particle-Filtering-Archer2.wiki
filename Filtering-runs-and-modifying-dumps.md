@@ -15,3 +15,12 @@ The processing path that leads to the filtering is:
     - when runs are all in state DONE the filtering and reset are invoked with pf_reset_dumps.py 
         - the users pf_filter.py module is then imported from a directory named in the coordinating suite
 
+An example filtering function is in pf_a2/dummy_filter/pf_filter.py:
+Inputs:
+ - list of run direcories like "[zd001, zd002]"
+ - top directory in which zd001,2 exist
+Outputs:
+
+
+
+
