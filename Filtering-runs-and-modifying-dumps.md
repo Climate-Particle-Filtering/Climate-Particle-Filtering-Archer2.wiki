@@ -12,5 +12,6 @@ The user is responsible for code making these choices and perturbations.
 The processing path that leads to the filtering is:
 
 - coordinating suite runs the task "sendreq" (see home page)
-    - when runs are all in state DONE the filtering and reset are invoked with pf_reset_dumps.sh ([pf_a2/pf_reset_dumps.sh](https://github.com/Climate-Particle-Filtering/Climate-Particle-Filtering-Archer2/blob/a9851efb8b3fae2686a52a4dd6b06a1094006541/pf_a2/pf_reset_dumps.sh)
-          - the user code sets the state to CRUN_READY by creating an empty flag file "state.CRUN_READY" in the interface directory of each model to be restarted.
+    - when runs are all in state DONE the filtering and reset are invoked with pf_reset_dumps.py 
+        - the users pf_filter.py module is then imported from a directory named in the coordinating suite
+
