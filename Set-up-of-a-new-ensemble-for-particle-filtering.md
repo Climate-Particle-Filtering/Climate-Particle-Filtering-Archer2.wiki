@@ -36,3 +36,5 @@ done
      - install GeosMeta client
      - configure geosmeta.cfg in the ensemble top directory 
      - run a test of geosmeta
+
+For an explanation of GeosMeta see the related wiki for OptClim software, https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM
