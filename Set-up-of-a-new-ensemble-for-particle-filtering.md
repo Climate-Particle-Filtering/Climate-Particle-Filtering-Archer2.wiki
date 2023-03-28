@@ -16,8 +16,23 @@
 mkdir new_top_directory
 cd new_top_directory
 
+ENS=$(basename ${PWD})
+ENS_PREFIX=${ENS:0:2}
+ENS_SIZE=$1
+
+echo "argument 1  is the number of runs to set up"
+
+i=1
+while [ $i -le  "${ENS_SIZE}" ]  
+do
+  echo $i;
+  pfrun=${ENS_PREFIX}$(printf "%03d" $i)
+  rundir=${PWD}/${pfrun}
+  mkdir -p $rundir/start
+  i=$[$i+1]
+done
 ```
-- at present while GeosMeta is needed for communication:
+- at present, while GeosMeta is needed for communication:
      - install GeosMeta client
      - configure geosmeta.cfg in the ensemble top directory 
      - run a test of geosmeta
