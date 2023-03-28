@@ -12,9 +12,9 @@
     - in each of these interface directories set up a start directory
     - in the start directory hold the start dumps for each ensemble member (In general the researcher will apply a perturbation tot he start dumps so they vary between members.)
     - for example:
-'''
+```
 code
-'''
+```
 - at present while GeosMeta is needed for communication:
      - install GeosMeta client
      - configure geosmeta.cfg in the ensemble top directory 
