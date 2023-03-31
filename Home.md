@@ -41,14 +41,11 @@ The coordinating suite has the following user-defined configuration, set in rose
 | PF_BASE_SUITE | The name of the base suite to be cloned at startup (See child page about this) |
 
 
-The base suite:
-| configuration parameter | purpose |
-| ----------------------- | ------- |
-| GM_PUMA_APP | location of code  on PUMA that is not in the suite/app/*/bin. Locating it here facilitates unit testing.|
-cd pf-sui  
-The goodness of fit, and the algorithm for filtering dumps is specific to the researcher’s goals, so has to be developed to a straightforward interface provided by the PF software.  A real-world research example is documented in the associated repository: https://github.com/Climate-Particle-Filtering/PF-Experiments.
+The requirements of the base suite are described in https://github.com/Climate-Particle-Filtering/Climate-Particle-Filtering-Archer2/wiki/Creating-the-%22base-suite%22
 
-The following figure illustrates the processing, and the use of the "interface directories", one labelled zd001, to hold the state of a model.
+The goodness of fit, and the algorithm for filtering dumps is specific to the researcher’s goals, so has to be developed to a straightforward interface provided by the PF software. https://github.com/Climate-Particle-Filtering/Climate-Particle-Filtering-Archer2/wiki/Filtering-runs-and-modifying-dumps
+
+The following figure illustrates the processing, and the use of the "interface directories", in  this example named zd001,2,...  to hold the state of a model.
 ![image](https://user-images.githubusercontent.com/12187463/214049729-fe34d0e6-c693-4114-bad8-9abb47c28f40.png)
 
 
