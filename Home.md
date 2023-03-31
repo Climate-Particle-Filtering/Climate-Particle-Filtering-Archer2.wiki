@@ -34,14 +34,19 @@ The coordinating suite has the following user-defined configuration, set in rose
 | configuration parameter | purpose |
 | ----------------------- | ------- |
 | GM_PUMA_APP | location of code  on PUMA that is not in the suite/app/*/bin. Locating it here facilitates unit testing.|
-| GM_A2_APP | location of code  on ARCHER2 that is not in the suite/app/*/bin |
+| GM_A2_APP | location of code  on ARCHER2 that is not in the suite/app/*/bin.  This is the path to the pf_a2 directory checked out from this repository |
 | PF_ENS_SIZE | number of members in the ensemble |
 | PF_RUNLEN_END | The final end of the ensemble runs |
 | PF_RUNLEN_STEP | The length of each short run between filtering |
 | PF_BASE_SUITE | The name of the base suite to be cloned at startup (See child page about this) |
 
 
-The goodness of fit, and the algorithm for filtering dumps is specific to the researcher’s goals, so has to be developed to a straightforward interface provided by the PF software.  A real-world research example is being documented in the associated repository: https://github.com/Climate-Particle-Filtering/PF-Experiments
+The base suite:
+| configuration parameter | purpose |
+| ----------------------- | ------- |
+| GM_PUMA_APP | location of code  on PUMA that is not in the suite/app/*/bin. Locating it here facilitates unit testing.|
+cd pf-sui  
+The goodness of fit, and the algorithm for filtering dumps is specific to the researcher’s goals, so has to be developed to a straightforward interface provided by the PF software.  A real-world research example is documented in the associated repository: https://github.com/Climate-Particle-Filtering/PF-Experiments.
 
 The following figure illustrates the processing, and the use of the "interface directories", one labelled zd001, to hold the state of a model.
 ![image](https://user-images.githubusercontent.com/12187463/214049729-fe34d0e6-c693-4114-bad8-9abb47c28f40.png)
