@@ -1,12 +1,20 @@
 # On PUMA
+The researcher needs to:
 - set up base suite: the model suite that is cloned for each ensemble member
      - see page 'installing base suite'
-- set up coordinating suite with the environment variables tabulated on the home page
+- set up coordinating suite with the environment variables tabulated on the home page of this wiki
+- define ARCHER2 queue etc in
+      - coordinating suite:
+              - budget account:  for the batch jobs submitted by it
+      - base suite: can set 
+              - ARCHER2_GROUP - budget
+              - ARCHER2_QUEUE - short (or low priority) for test jobs - https://docs.archer2.ac.uk/user-guide/scheduler/
 - at present while GeosMeta is needed for communication:
      - install GeosMeta client
      - configure geosmeta.cfg in ~/.geosmeta
 
 # On ARCHER2
+The researcher needs to:
 - create a top directory for the suite in a group workspace
 - within it, create an interface directory for each ensemble member e.g.
     - in each of these interface directories set up a start directory
@@ -34,7 +42,7 @@ done
 ```
 - at present, while GeosMeta is needed for communication:
      - install GeosMeta client
-     - configure geosmeta.cfg in the ensemble top directory 
+     - configure geosmeta.cfg in _the ensemble top directory_ 
      - run a test of geosmeta
 
 For an explanation of GeosMeta see the related wiki for OptClim software, https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM.
