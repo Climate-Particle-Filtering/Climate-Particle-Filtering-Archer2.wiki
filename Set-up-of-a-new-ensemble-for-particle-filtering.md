@@ -1,9 +1,10 @@
 # On PUMA
 The researcher needs to:
+- install the pf_puma nad pf_suites directories of this repository
 - set up base suite: the model suite that is cloned for each ensemble member
      - see page 'installing base suite'
 - set up coordinating suite with the environment variables tabulated on the home page of this wiki
-- define ARCHER2 queue etc in
+- define ARCHER2 budget in
       - coordinating suite:
               - budget account:  for the batch jobs submitted by it
       - base suite: can set 
@@ -15,6 +16,8 @@ The researcher needs to:
 
 # On ARCHER2
 The researcher needs to:
+- be able to run a rose/cylc suite from PUMA (with keys etc as needed for running the UKESM in a normal fashion)
+- install pf_a2 directory from this repository
 - create a top directory for the suite in a group workspace
 - within it, create an interface directory for each ensemble member e.g.
     - in each of these interface directories set up a start directory
@@ -46,3 +49,10 @@ done
      - run a test of geosmeta
 
 For an explanation of GeosMeta see the related wiki for OptClim software, https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM.
+
+To run the coordinating suite and start the ensemble, optionally overriding default values in the coordinating suite config file:
+```
+cd into the coordinating suite rose directory
+rose suite-run --define-suite="PF_ENS_DIR='/work/n02/shared/you/top/directory/with/interfacedirs/setup/already'" --define-suite="PF_ENS_SIZE='2'"
+
+```
