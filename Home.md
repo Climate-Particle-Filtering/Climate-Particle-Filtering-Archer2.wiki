@@ -19,15 +19,16 @@ The outline is as follows.  Software is run from Rose/cylc suites, of two sorts:
 1. UKESM models - these are clones of a "base model", run for a short period, then restarted to continue runs after dumps have been modified in the filtering step.
 2. A coordinating script that causes the cloning and restarts, and also the filtering. This polls periodically.
 
-From PUMATEST start a coordinating suite (an example in pf_suite/pf-t1 in this repository) that:
-- Starts the required number of model suites, to run a model for one time interval (e.g. 1 year). Each model suite has pre and post tasks inserted in the workflow. (An example base suite is pf_suites/pf_base1 in this repository) Amendments to create the base suite from the usual run are described below.
+From PUMATEST start a coordinating suite (an example in pf_suite/pf-t1 in this repository, and a later example in pf_coord1 with a better management of filtering) that:
+- Starts the required number of model suites, to run a model for one time interval (e.g. 1 year). 
+    - a "base run" is specified : this has pre and post tasks inserted in the workflow.  The pre-run task copies previously built executables, and both generate "flag files" that hold the state of the ensemble member
 - Periodically
-   - runs task sendreq
-        - Asks ARCHER2 to check the status of model runs. When all runs are DONE the filtering is run to reset the dumps of the ensemble members 
-        - Messages are written to GeosMeta when models are ready to be restarted
-   - run task  getreq
-        -  checks GeosMeta for messages that request a restart for a model
-        -  updates the end-of-run time to add the required length of this run
+   - runs task sendreq on ARCHER2
+        - Checks the status of model runs. When all runs are DONE the filtering is run to reset the dumps of the ensemble members (pf_reset_dumps.py) and described further in  [Filtering runs and modifying dumps](https://github.com/Climate-Particle-Filtering/Climate-Particle-Filtering-Archer2/wiki/Filtering-runs-and-modifying-dumps)
+        - Messages are written to GeosMeta when models are ready to be restarted (pf_request_crun.py)
+   - run task  getreq on PUMA
+        -  checks GeosMeta for messages that request a restart for a model (gm_restarts.py, calling  gm_pf_accept_crunlist.py)
+        -  updates the end-of-run time to add the required length of this run (incrementRuntime.py)
         - restarts a model
 
 The coordinating suite has the following user-defined configuration, set in rose-suite.conf:
@@ -47,5 +48,7 @@ The goodness of fit, and the algorithm for filtering dumps is specific to the re
 
 The following figure illustrates the processing, and the use of the "interface directories", in  this example named zd001,2,...  to hold the state of a model.
 ![image](https://user-images.githubusercontent.com/12187463/214049729-fe34d0e6-c693-4114-bad8-9abb47c28f40.png)
+
+
 
 
