@@ -1,6 +1,6 @@
 # On PUMA
 The researcher needs to:
-- install the pf_puma nad pf_suites directories of this repository
+- install the pf_puma and pf_suites directories of this repository
 - set up base suite: the model suite that is cloned for each ensemble member
      - see page 'installing base suite'
 - set up coordinating suite with the environment variables tabulated on the home page of this wiki
