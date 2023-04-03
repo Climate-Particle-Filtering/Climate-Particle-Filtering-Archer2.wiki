@@ -1,16 +1,16 @@
 # On PUMA
 The researcher needs to:
 - install the pf_puma and pf_suites directories of this repository
-- set up base suite: the model suite that is cloned for each ensemble member
+- set up a base suite: the model suite that is to be cloned for each ensemble member
      - see page 'installing base suite'
-- set up coordinating suite with the environment variables tabulated on the home page of this wiki
+- copy pf_coord1 (cp -RL .... )to make a coordinating suite in ~/roses, setting the environment variables tabulated on the home page of this wiki
 - define ARCHER2 budget in
       - coordinating suite:
               - budget account:  for the batch jobs submitted by it
       - base suite: can set 
               - ARCHER2_GROUP - budget
               - ARCHER2_QUEUE - short (or low priority) for test jobs - https://docs.archer2.ac.uk/user-guide/scheduler/
-- at present while GeosMeta is needed for communication:
+- at present, while GeosMeta is needed for communication before new PUMA is deployed close to ARCHER2:
      - install GeosMeta client
      - configure geosmeta.cfg in ~/.geosmeta
 
