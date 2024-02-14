@@ -19,7 +19,7 @@ The base suite's rose-suite.conf also includes:
 | PF_RUNDIR='xxRUNDIRxx' | Similarly this becomes the "interface directory" name such as zd001 |  So include this exactly as written here |
 | PF_REUSE_BUILD=true | So executables and drivers are reused | |
 | PF_REUSE_SHARE=/work/n02/n02/mjmn02/cylc-run/build-cy933/share"| filepath to the executables and drivers to be reused | This path and the base suite are based upon a previous run of an unmodified suite |
-| PF_POSTRUN | filepath of script that generates the goodness of fit for a run, taking the interface directory as argument e.g. "<$PF_POSTRUN script> zd001" | called in the suite.rc, pf_postrun task |
+| PF_POSTRUN | filepath of script that generates the goodness of fit for a run, taking the interface directory as argument e.g. "<$PF_POSTRUN script> zd001"  Returns 0 if the data seem ok (right amount of data for example) | called in the base suite's  pf_postrun task in suite.rc  |
 | BUILD_DRIVERS=false | Because executables are reused from the PF_REUSE_SHARE directory | |
 | BUILD_OCEAN=false | | |
 | BUILD_UM=false |  | |
